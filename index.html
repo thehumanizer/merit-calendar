@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#8a5a12">
+<title>ปฏิทินบุญ · สีมงคลประจำวัน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf6ec;
+    --card:#ffffff;
+    --ink:#3a2c15;
+    --ink-soft:#7a6a50;
+    --gold:#b8860b;
+    --gold-deep:#8a5a12;
+    --saffron:#e9821e;
+    --saffron-soft:#fff3e2;
+    --line:#efe4cf;
+    --shadow:0 6px 22px rgba(120,86,20,.10);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Sarabun','Prompt',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    max-width:520px;
+    margin:0 auto;
+    padding-bottom:40px;
+    overflow-x:hidden;
+  }
+  .app-header{
+    background:linear-gradient(150deg,#8a5a12 0%,#b8860b 55%,#e9821e 120%);
+    color:#fff;
+    padding:22px 20px 26px;
+    border-radius:0 0 26px 26px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  .app-header::after{
+    content:"☸";
+    position:absolute;
+    right:-12px;top:-18px;
+    font-size:130px;
+    opacity:.10;
+    transform:rotate(8deg);
+  }
+  .app-header h1{
+    font-family:'Prompt',sans-serif;
+    font-weight:600;
+    font-size:22px;
+    margin:0 0 4px;
+    letter-spacing:.3px;
+  }
+  .app-header .sub{opacity:.9;font-size:13.5px;font-weight:300;}
+  .today-pill{
+    display:inline-flex;align-items:center;gap:7px;
+    margin-top:14px;
+    background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.32);
+    padding:7px 14px;border-radius:100px;
+    font-size:13px;backdrop-filter:blur(4px);
+  }
+  .today-pill b{font-weight:600;}
+  .today-dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3);}
+
+  /* Tabs */
+  .tabs{
+    position:sticky;top:0;z-index:20;
+    display:flex;gap:6px;
+    padding:10px 12px;
+    background:rgba(251,246,236,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .tab{
+    flex:1;text-align:center;
+    font-family:'Prompt',sans-serif;
+    font-size:12.5px;font-weight:500;
+    padding:9px 4px;border-radius:12px;
+    color:var(--ink-soft);
+    background:transparent;border:none;
+    cursor:pointer;transition:.2s;
+    line-height:1.25;
+  }
+  .tab.active{background:var(--gold-deep);color:#fff;box-shadow:var(--shadow);}
+
+  section{padding:18px 16px 4px;display:none;animation:fade .3s ease;}
+  section.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .section-title{
+    font-family:'Prompt',sans-serif;font-weight:600;font-size:17px;
+    margin:2px 0 3px;display:flex;align-items:center;gap:8px;
+  }
+  .section-desc{font-size:13px;color:var(--ink-soft);margin:0 0 16px;font-weight:300;}
+
+  /* Merit day cards */
+  .merit-card{
+    background:var(--card);border-radius:var(--radius);
+    box-shadow:var(--shadow);border:1px solid var(--line);
+    padding:14px 15px;margin-bottom:12px;
+    display:flex;gap:14px;align-items:center;position:relative;overflow:hidden;
+  }
+  .merit-card.big{border:1.5px solid var(--saffron);background:linear-gradient(180deg,#fff 0%,var(--saffron-soft) 100%);}
+  .merit-card.past{opacity:.55;}
+  .date-badge{
+    flex-shrink:0;width:58px;text-align:center;
+    background:var(--saffron-soft);border-radius:14px;padding:8px 4px;
+    border:1px solid var(--line);
+  }
+  .date-badge .d{font-family:'Prompt',sans-serif;font-weight:700;font-size:22px;color:var(--gold-deep);line-height:1;}
+  .date-badge .m{font-size:11px;color:var(--ink-soft);margin-top:2px;}
+  .date-badge .wd{font-size:10.5px;color:var(--saffron);font-weight:600;margin-top:3px;}
+  .merit-body{flex:1;min-width:0;}
+  .merit-body .kam{font-family:'Prompt',sans-serif;font-weight:500;font-size:15px;}
+  .merit-body .lunar{font-size:12px;color:var(--ink-soft);}
+  .merit-tags{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;}
+  .tag{font-size:11px;padding:3px 9px;border-radius:100px;background:#f3ecdd;color:var(--gold-deep);font-weight:500;}
+  .tag.hot{background:#ffe3c9;color:#c05a12;}
+  .tag.next{background:#dff0dc;color:#2f7a37;}
+
+  /* Color day */
+  .color-hero{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    border:1px solid var(--line);padding:18px;margin-bottom:16px;text-align:center;
+  }
+  .color-hero .label{font-size:12.5px;color:var(--ink-soft);}
+  .color-hero .dayname{font-family:'Prompt',sans-serif;font-weight:600;font-size:20px;margin:2px 0 12px;}
+  .swatch-row{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;}
+  .swatch{width:44px;text-align:center;}
+  .swatch .chip{width:44px;height:44px;border-radius:12px;border:2px solid rgba(0,0,0,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 2px 6px rgba(0,0,0,.08);}
+  .swatch .nm{font-size:10.5px;margin-top:4px;color:var(--ink-soft);}
+  .avoid{margin-top:14px;font-size:12.5px;color:#b23b3b;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;}
+  .avoid .chip-sm{width:16px;height:16px;border-radius:5px;border:1px solid rgba(0,0,0,.15);display:inline-block;vertical-align:middle;}
+  .boost{margin-top:10px;font-size:12.5px;color:var(--gold-deep);background:var(--saffron-soft);border-radius:10px;padding:8px 12px;}
+
+  .day-row{
+    display:flex;align-items:center;gap:12px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:11px 13px;margin-bottom:9px;box-shadow:0 3px 10px rgba(120,86,20,.05);flex-wrap:wrap;
+  }
+  .day-row.is-today{border:1.5px solid var(--saffron);background:linear-gradient(180deg,#fff,var(--saffron-soft));}
+  .day-row .wd-tag{flex-shrink:0;width:52px;font-family:'Prompt',sans-serif;font-weight:600;font-size:13.5px;color:var(--gold-deep);}
+  .day-row .chips{display:flex;gap:6px;flex:1;flex-wrap:wrap;align-items:center;}
+  .day-row .chip{width:26px;height:26px;border-radius:8px;border:1.5px solid rgba(0,0,0,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);}
+  .day-row .meaning{font-size:11px;color:var(--ink-soft);width:100%;margin-top:2px;}
+
+  /* Birthday picker */
+  .picker{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;}
+  .picker button{
+    flex:1 0 auto;min-width:calc(25% - 6px);
+    font-family:'Prompt',sans-serif;font-weight:500;font-size:13px;
+    padding:11px 4px;border-radius:12px;cursor:pointer;
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    transition:.18s;
+  }
+  .picker button.sel{background:var(--gold-deep);color:#fff;border-color:var(--gold-deep);transform:translateY(-1px);box-shadow:var(--shadow);}
+
+  .result{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    border:1px solid var(--line);padding:0;overflow:hidden;
+  }
+  .result .rhead{
+    background:linear-gradient(135deg,#8a5a12,#b8860b);color:#fff;
+    padding:16px 18px;
+  }
+  .result .rhead .born{font-size:12.5px;opacity:.9;}
+  .result .rhead .pang{font-family:'Prompt',sans-serif;font-weight:600;font-size:18px;margin-top:2px;}
+  .result .rbody{padding:16px 18px;}
+  .rrow{margin-bottom:14px;}
+  .rrow:last-child{margin-bottom:0;}
+  .rrow .k{font-size:12px;color:var(--ink-soft);letter-spacing:.4px;font-weight:600;margin-bottom:5px;}
+  .best-day{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Prompt',sans-serif;font-weight:600;font-size:16px;color:var(--gold-deep);
+    background:var(--saffron-soft);padding:7px 14px;border-radius:100px;
+  }
+  .plus-day{font-size:13px;color:var(--ink-soft);margin-top:6px;}
+  .plus-day b{color:var(--ink);font-weight:600;}
+  .rrow .v{font-size:13.5px;}
+  .merit-do{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin-top:4px;}
+  .merit-do::before{content:"•";color:var(--saffron);font-weight:700;}
+
+  .note{
+    margin:16px;padding:12px 14px;border-radius:14px;
+    background:#f3ecdd;border:1px dashed #d8c59a;
+    font-size:11.5px;color:var(--ink-soft);line-height:1.5;
+  }
+  .note b{color:var(--gold-deep);}
+  .empty{text-align:center;color:var(--ink-soft);font-size:13px;padding:30px 10px;}
+  .foot{text-align:center;font-size:11px;color:#b0a078;padding:10px 0 4px;}
+  a.src{color:var(--gold-deep);text-decoration:none;}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <h1>ปฏิทินบุญ &amp; สีมงคล</h1>
+  <div class="sub">วางแผนทำบุญประจำเดือน · เสริมดวงด้วยสีเสื้อประจำวัน</div>
+  <div class="today-pill"><span class="today-dot"></span><span id="todayText">วันนี้</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="merit">🪔<br>ทำบุญเดือนนี้</button>
+  <button class="tab" data-tab="color">👕<br>สีเสื้อมงคล</button>
+  <button class="tab" data-tab="birth">🎂<br>เกิดวันไหน</button>
+</nav>
+
+<!-- ===== TAB 1: MERIT MONTH ===== -->
+<section id="merit" class="active">
+  <div class="section-title">🪔 ตารางทำบุญเดือนกรกฎาคม ๒๕๖๙</div>
+  <p class="section-desc">วันพระ (วันธรรมสวนะ) สำหรับตั้งใจทำบุญ ให้ทาน รักษาศีล เจริญภาวนา</p>
+  <div id="meritList"></div>
+</section>
+
+<!-- ===== TAB 2: LUCKY COLOR ===== -->
+<section id="color">
+  <div class="color-hero" id="colorHero"></div>
+  <div class="section-title" style="font-size:15px;">สีมงคลครบทั้ง 7 วัน</div>
+  <p class="section-desc">ใส่สีมงคลของวันนั้น เสริมดวง · หลีกเลี่ยงสีกาลกิณี</p>
+  <div id="colorList"></div>
+</section>
+
+<!-- ===== TAB 3: BIRTHDAY ===== -->
+<section id="birth">
+  <div class="section-title">🎂 คุณเกิดวันอะไร?</div>
+  <p class="section-desc">เลือกวันเกิด เพื่อดูวันที่เหมาะทำบุญเป็นพิเศษ + บุญที่แนะนำ</p>
+  <div class="picker" id="picker"></div>
+  <div id="birthResult"><div class="empty">แตะเลือกวันเกิดด้านบน ☝️</div></div>
+</section>
+
+<div class="note">
+  <b>หมายเหตุ</b> — วันพระอ้างอิงปฏิทินจันทรคติไทย พ.ศ. ๒๕๖๙ · ส่วน “สีมงคล” และ “วันเกิด–วันทำบุญ” เป็นความเชื่อทางโหราศาสตร์ไทยโบราณ ตำราแต่ละสำนักอาจต่างกัน ใช้เป็นแนวทางเสริมกำลังใจ · หัวใจของบุญคือเจตนาดีและการปฏิบัติ 🙏
+</div>
+<div class="foot">ที่มาวันพระ: <a class="src" href="https://myhora.com/calendar/buddhist-2569.aspx" target="_blank" rel="noopener">myhora.com</a> · DEMO</div>
+
+<script>
+const WD = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const WD_SHORT = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+
+/* ---- วันพระ กรกฎาคม 2569 (2026) · index = getDay() ---- */
+const meritDays = [
+  {d:7,  wd:2, lunar:'แรม ๘ ค่ำ เดือน ๘',        tags:[]},
+  {d:14, wd:2, lunar:'แรม ๑๕ ค่ำ เดือน ๘',        tags:[]},
+  {d:22, wd:3, lunar:'ขึ้น ๘ ค่ำ เดือน ๘ หลัง',   tags:[]},
+  {d:29, wd:3, lunar:'ขึ้น ๑๕ ค่ำ เดือน ๘ หลัง',  tags:[{t:'วันอาสาฬหบูชา',c:'hot'}]},
+  {d:30, wd:4, lunar:'แรม ๑ ค่ำ เดือน ๘ หลัง',     tags:[{t:'วันเข้าพรรษา',c:'hot'}]},
+];
+
+/* ---- สีมงคลประจำวัน · index = getDay() ---- */
+const colorData = [
+  {day:'อาทิตย์', colors:[['แดง','#e23b3b'],['ส้ม','#f28b1e'],['ชมพู','#f279a6'],['เขียว','#3fae6b']], avoid:[['น้ำเงิน','#1f3a8a']], boost:'เสริมเสน่ห์ บารมี อำนาจ'},
+  {day:'จันทร์',  colors:[['เหลือง','#f2c81e'],['ครีม','#f0e6c2'],['ขาว','#f7f7f2']], avoid:[['แดง','#e23b3b']], boost:'เสริมการงานราบรื่น มีคนเมตตา'},
+  {day:'อังคาร',  colors:[['ชมพู','#f279a6'],['ม่วงอ่อน','#b47fd6']], avoid:[['เหลืองนวล','#f2e6a0']], boost:'เสริมอำนาจ ความกล้า ตัดสินใจเด็ดขาด'},
+  {day:'พุธ',     colors:[['เขียว','#3fae6b'],['เทา','#9aa0a6'],['ทอง','#d4a017']], avoid:[['ชมพู','#f279a6']], boost:'เสริมการเจรจา ค้าขาย การสื่อสาร'},
+  {day:'พฤหัสบดี',colors:[['ส้ม','#f28b1e'],['เหลือง','#f2c81e'],['น้ำตาล','#9c6b3f']], avoid:[['ดำ','#2b2b2b'],['ม่วง','#7a3fb0']], boost:'เสริมสติปัญญา การเรียน ผู้ใหญ่อุปถัมภ์'},
+  {day:'ศุกร์',   colors:[['ฟ้า','#4aa3e0'],['น้ำเงิน','#1f5fbf']], avoid:[['ดำ','#2b2b2b'],['เทาเข้ม','#5a5f66']], boost:'เสริมความรัก การเงิน โชคลาภ'},
+  {day:'เสาร์',   colors:[['ดำ','#2b2b2b'],['ม่วง','#7a3fb0'],['น้ำเงินเข้ม','#16306b']], avoid:[['เขียวอ่อน','#a8e0a0']], boost:'เสริมความมั่นคง แคล้วคลาด อดทน'},
+];
+
+/* ---- วันเกิด → ปาง + วันทำบุญพิเศษ · index = getDay() ---- */
+const birthData = [
+  {day:'อาทิตย์', pang:'ปางถวายเนตร', best:'อาทิตย์', plus:'พฤหัสบดี', why:'เสริมบารมี อำนาจ และความสง่างามให้เด่นชัด', merit:'ถวายสังฆทาน + บูชาด้วยดอกไม้สีแดง/ทอง เสริมความรุ่งโรจน์'},
+  {day:'จันทร์',  pang:'ปางห้ามญาติ (ปางห้ามสมุทร)', best:'จันทร์', plus:'ศุกร์', why:'เสริมเมตตามหานิยม จิตใจสงบเย็น', merit:'ตักบาตร ถวายน้ำ/นม + แผ่เมตตา ลดความขุ่นข้องหมองใจ'},
+  {day:'อังคาร',  pang:'ปางไสยาสน์ (ปางปรินิพพาน)', best:'อังคาร', plus:'เสาร์', why:'เสริมความมั่นคง ผ่อนความใจร้อนให้เย็นลง', merit:'ปล่อยนก ปล่อยปลา สะเดาะเคราะห์ + ถวายผ้าไตร'},
+  {day:'พุธ',     pang:'ปางอุ้มบาตร', best:'พุธ', plus:'พฤหัสบดี', why:'เสริมสติปัญญา การงาน การเจรจาค้าขาย', merit:'ถวายอาหาร/ข้าวสาร + ทำบุญโรงเรียน ให้ทุนการศึกษา'},
+  {day:'พฤหัสบดี',pang:'ปางสมาธิ', best:'พฤหัสบดี', plus:'อาทิตย์', why:'เสริมวาสนา สติปัญญา และผู้ใหญ่อุปถัมภ์', merit:'ถวายหนังสือธรรมะ/พระไตรปิฎก + นั่งสมาธิภาวนา'},
+  {day:'ศุกร์',   pang:'ปางรำพึง', best:'ศุกร์', plus:'จันทร์', why:'เสริมความรัก การเงิน และเสน่ห์เมตตา', merit:'ถวายดอกไม้หอม/ทองคำเปลว + ทำบุญด้วยของหวาน'},
+  {day:'เสาร์',   pang:'ปางนาคปรก', best:'เสาร์', plus:'พุธ', why:'เสริมโชคลาภ คุ้มครองภัย ผ่อนหนักเป็นเบา', merit:'ปล่อยสัตว์สะเดาะเคราะห์ + ถวายสังฆทานอุทิศเจ้ากรรมนายเวร'},
+];
+
+const THAI_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+
+/* ===== Today ===== */
+const now = new Date();
+const todayWD = now.getDay();
+const todayD = now.getDate();
+const todayM = now.getMonth();
+document.getElementById('todayText').innerHTML =
+  `วัน<b>${WD[todayWD]}</b>ที่ ${todayD} ${THAI_MONTHS[todayM]} ${now.getFullYear()+543}`;
+
+/* ===== Render merit list ===== */
+(function(){
+  let nextIdx = -1;
+  if(todayM===6){ nextIdx = meritDays.findIndex(m=>m.d>=todayD); }
+  const html = meritDays.map((m,i)=>{
+    const isToday = (todayM===6 && m.d===todayD);
+    const isPast  = (todayM===6 && m.d<todayD);
+    const isNext  = (i===nextIdx && !isToday);
+    let tags = m.tags.map(t=>`<span class="tag ${t.c||''}">${t.t}</span>`).join('');
+    if(isToday) tags = `<span class="tag next">วันนี้ 🙏</span>`+tags;
+    else if(isNext) tags = `<span class="tag next">วันพระถัดไป</span>`+tags;
+    return `<div class="merit-card ${(isToday||isNext||m.tags.length)?'big':''} ${isPast?'past':''}">
+      <div class="date-badge">
+        <div class="d">${m.d}</div>
+        <div class="m">ก.ค.</div>
+        <div class="wd">${WD_SHORT[m.wd]}</div>
+      </div>
+      <div class="merit-body">
+        <div class="kam">วันพระ · วัน${WD[m.wd]}</div>
+        <div class="lunar">${m.lunar}</div>
+        <div class="merit-tags">${tags||'<span class="tag">ทำบุญ ให้ทาน รักษาศีล</span>'}</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('meritList').innerHTML = html;
+})();
+
+/* ===== Render color hero + list ===== */
+(function(){
+  const t = colorData[todayWD];
+  document.getElementById('colorHero').innerHTML = `
+    <div class="label">สีมงคลสำหรับวันนี้ · วัน${t.day}</div>
+    <div class="dayname">👕 ใส่สีเหล่านี้เสริมดวง</div>
+    <div class="swatch-row">
+      ${t.colors.map(c=>`<div class="swatch"><div class="chip" style="background:${c[1]}"></div><div class="nm">${c[0]}</div></div>`).join('')}
+    </div>
+    <div class="boost">✨ ${t.boost}</div>
+    <div class="avoid">🚫 เลี่ยงสีกาลกิณี:
+      ${t.avoid.map(c=>`<span><span class="chip-sm" style="background:${c[1]}"></span> ${c[0]}</span>`).join(' , ')}
+    </div>`;
+
+  document.getElementById('colorList').innerHTML = colorData.map((c,i)=>`
+    <div class="day-row ${i===todayWD?'is-today':''}">
+      <div class="wd-tag">${c.day}</div>
+      <div class="chips">
+        ${c.colors.map(x=>`<div class="chip" style="background:${x[1]}" title="${x[0]}"></div>`).join('')}
+        <div class="meaning">${c.boost} · เลี่ยง: ${c.avoid.map(a=>a[0]).join(', ')}</div>
+      </div>
+    </div>`).join('');
+})();
+
+/* ===== Birthday picker ===== */
+(function(){
+  const picker = document.getElementById('picker');
+  picker.innerHTML = birthData.map((b,i)=>`<button data-i="${i}">${b.day}</button>`).join('');
+  const out = document.getElementById('birthResult');
+
+  function show(i){
+    const b = birthData[i];
+    out.innerHTML = `
+      <div class="result">
+        <div class="rhead">
+          <div class="born">เกิดวัน${b.day} · พระประจำวันเกิด</div>
+          <div class="pang">🙏 ${b.pang}</div>
+        </div>
+        <div class="rbody">
+          <div class="rrow">
+            <div class="k">วันที่เหมาะทำบุญเป็นพิเศษ</div>
+            <div class="best-day">🗓️ วัน${b.best}</div>
+            <div class="plus-day">เสริมพิเศษ: วัน<b>${b.plus}</b> — ${b.why}</div>
+          </div>
+          <div class="rrow">
+            <div class="k">บุญที่แนะนำ</div>
+            <div class="merit-do">${b.merit}</div>
+          </div>
+          <div class="rrow">
+            <div class="k">เคล็ด</div>
+            <div class="v">ทำบุญวันเกิดตัวเองเสริมดวงชะตาโดยตรง 🌟 หากทำในวันพระด้วยยิ่งได้อานิสงส์มาก</div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  picker.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      picker.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));
+      btn.classList.add('sel');
+      show(+btn.dataset.i);
+    });
+  });
+
+  const def = picker.querySelector(`button[data-i="${todayWD}"]`);
+  if(def){ def.classList.add('sel'); show(todayWD); }
+})();
+
+/* ===== Tabs ===== */
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
